@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: retainiq-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python data/generate.py && python ml/train.py && python ml/shap_explain.py && python ml/segment.py && python rag/retrieve.py && cd backend && python seed.py
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      # Optional: set custom employee login credentials (demo / demo123 always works)
+      # - key: APP_USERNAME
+      #   sync: false
+      # - key: APP_PASSWORD
+      #   sync: false
+      # Optional: enable live Groq LLM narratives (falls back to template if unset)
+      # - key: GROQ_API_KEY
+      #   sync: false

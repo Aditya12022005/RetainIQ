@@ -6,8 +6,8 @@ from sqlalchemy.orm import sessionmaker
 # production by setting DATABASE_URL, e.g.
 # postgresql://user:pass@host:5432/retainiq -- no code changes needed
 # elsewhere since we use the SQLAlchemy ORM throughout.
-DATABASE_URL = os.environ.get(
-    "DATABASE_URL", "sqlite:///" + os.path.join(os.path.dirname(__file__), "retainiq.db")
+DATABASE_URL = os.environ.get("DATABASE_URL") or (
+    "sqlite:///" + os.path.join(os.path.dirname(__file__), "retainiq.db")
 )
 
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
