@@ -4,6 +4,14 @@ Predicts churn risk, explains *why* in plain English (SHAP), segments customers 
 
 Built for the Cognizant NPN AI & Analytics hackathon.
 
+## Live Demo
+
+- **Frontend (Vercel):** https://retainiq-zeta.vercel.app
+- **Backend API Docs (Render):** https://retainiq-api-kn1y.onrender.com/docs
+- **Demo Login:** Click **Fast Login (Demo Account)** on `/login`, or use `demo` / `demo123`.
+
+> Note: The backend runs on Render's free tier, so the first request after ~15 minutes of inactivity may take ~30–50 seconds to wake up.
+
 ---
 
 ## Quick Start (local, no Docker)
